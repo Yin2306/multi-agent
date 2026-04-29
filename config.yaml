@@ -1,0 +1,95 @@
+ai:
+  provider: "mock"
+  api_key: ""
+  model: "gpt-4o-mini"
+  max_tokens: 2000
+  temperature: 0.3
+  timeout: 60
+
+agents:
+  code_review:
+    enabled: true
+    cache_ttl: 3600
+    review_depth: "standard"
+    security_scan: true
+    performance_analysis: true
+
+  task_manager:
+    enabled: true
+    priority_algorithm: "weighted"
+    auto_assign: true
+    reminder_interval: 24
+
+  communication:
+    enabled: true
+    aggregation_interval: 30
+    channels: ["email", "slack"]
+    smart_summary: true
+
+  analytics:
+    enabled: true
+    report_frequency: "daily"
+    data_retention_days: 90
+    trend_analysis: true
+
+system:
+  max_concurrent_tasks: 5
+  task_timeout: 300
+  max_retries: 3
+  workspace: "./workspace"
+  log_level: "INFO"
+  log_file: "./logs/agent_system.log"
+
+optimization:
+  enable_cache: true
+  cache_backend: "memory"
+  redis:
+    host: "localhost"
+    port: 6379
+    db: 0
+    password: ""
+  batch_processing: true
+  batch_size: 10
+  incremental_analysis: true
+  token_optimization:
+    smart_truncation: true
+    priority_filtering: true
+    context_compression: true
+
+database:
+  type: "sqlite"
+  sqlite:
+    path: "./data/agents.db"
+
+notifications:
+  email:
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    username: ""
+    password: ""
+    from_address: "agent-system@company.com"
+  slack:
+    webhook_url: ""
+    channel: "#agent-notifications"
+  webhook:
+    url: ""
+    headers: {}
+
+monitoring:
+  prometheus_enabled: false
+  prometheus_port: 9090
+  metrics:
+    - "task_execution_time"
+    - "agent_success_rate"
+    - "token_usage"
+    - "cache_hit_rate"
+    - "error_count"
+
+security:
+  encrypt_api_keys: false
+  enable_auth: false
+  audit_log: true
+  ip_whitelist: []
+  rate_limit:
+    enabled: true
+    requests_per_minute: 60
